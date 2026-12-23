@@ -1,8 +1,8 @@
 # Broken Model
 
-A six-minute test that shows who can really read a deal model.
+A test that shows who can really read a deal model. It gets harder as you go.
 
-A small buyout (LBO) model has seven mistakes hidden in it. The person taking the test clicks through the formulas, flags the wrong ones and says why. A sourcing team gets a ranked list and questions to ask each person on a call.
+A small buyout (LBO) model has three mistakes hidden in it. The person taking the test clicks through the formulas, flags the wrong ones and says why. Find two and the next round begins, with three harder ones. A sourcing team gets a ranked list and questions to ask each person on a call.
 
 ## Why
 
@@ -11,11 +11,17 @@ Every finance CV says "strong modelling skills". Checking that takes a call with
 ## How it works
 
 1. **Invite.** The team page has a direct message, a LinkedIn post and a referral request to copy.
-2. **Test.** Seven mistakes are picked at random from 14, so people get different versions. The model recalculates from real formulas, so each mistake affects everything after it.
+2. **Test.** Each round picks three mistakes at random from its own set, 26 in all, so people get different versions. The model recalculates from real formulas, so each mistake affects everything after it.
 3. **Result.** The person sees what they missed and why, and gets a result code to send back.
 4. **Shortlist.** Paste codes into the team page to rank people and get call questions based on what they missed.
 
-Scoring: 2 points for the right cell and reason, 1 for the right cell with the wrong reason, minus 1 for flagging a correct cell.
+| Round | Time | What it's like | Points per mistake |
+|---|---|---|---|
+| 1 | 2 minutes | The number looks odd | 2 |
+| 2 | 3 minutes | The number looks possible, so you have to read the formula | 4 |
+| 3 | 4 minutes | The number looks normal and the formula looks reasonable | 6 |
+
+The right cell with the wrong reason earns half. Flagging a correct cell loses half. Everyone starts at round 1, and rounds they don't reach score nothing, so every total is out of 36 and can be compared.
 
 ## Limits
 
@@ -28,7 +34,7 @@ Scoring: 2 points for the right cell and reason, 1 for the right cell with the w
 
 Open `index.html` in a browser. There is nothing to install.
 
-Run the checks with `node test.js`. They work out the correct model a second time without the formula engine, and confirm that every mistake changes the final return.
+Run the checks with `node test.js`. They work out the correct model a second time without the formula engine, and confirm that every mistake changes the final return. One is excluded on purpose: a typed number that matches the right answer.
 
 ## Made with
 
