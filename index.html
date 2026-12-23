@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Broken Model</title>
+<meta name="claude:search" content="A timed finance skills test. A small buyout model has seven mistakes planted at random; the player clicks cells, reads the formulas and flags what is wrong. A second view turns result codes into a ranked shortlist with interview questions. Also called a model audit game, LBO test or candidate screening tool. Grey spreadsheet with orange markers.">
+<meta name="description" content="Seven mistakes are hidden in a buyout model. You have six minutes to find them.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--sheet:light-dark(#fff,#1d1f22);--ink:light-dark(#111214,#f2f2f3);--mut:light-dark(#565a61,#a8acb4);--line:light-dark(#d3d5d9,#34373c);--in:light-dark(#0b46d1,#8fb0ff);--or:#ff4f00;--ort:light-dark(#b83800,#ff8a57);--tint:light-dark(#ffe6db,#4a2412)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+nav,main{padding-inline:max(16px,calc((100vw - 1200px)/2))}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}
+nav b{font-weight:600;font-size:18px}nav div{display:flex;gap:4px}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:6px}nav a[aria-current]{background:var(--ink);color:var(--bg)}
+main{padding-block:clamp(20px,4vw,48px) 72px}
+h1,h2,h3{font-weight:500;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px;letter-spacing:0}
+p{margin:12px 0 0;max-width:62ch}.m{color:var(--mut);font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:center}
+form{display:grid;gap:14px;margin-top:24px;max-width:440px}label{display:grid;gap:4px;font-weight:500}label.c{display:flex;gap:10px;align-items:center;font-weight:400}
+input,select,textarea,button{font:inherit;font-size:16px;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);padding:9px 12px;width:100%}
+input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--or)}
+button{width:auto;cursor:pointer}.go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:500;padding-inline:22px}
+:focus-visible{outline:3px solid var(--or);outline-offset:1px}
+.card{background:var(--sheet);border-radius:8px;padding:clamp(16px,2.5vw,28px)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.warm td{border:1px solid var(--line);padding:0;height:48px}.warm td:first-child{padding:0 12px}
+.warm button,.grid button{width:100%;border:0;background:none;border-radius:0;text-align:right;min-height:0;height:100%;padding:0 10px}
+.warm button{height:48px}.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.pick button{text-align:left;line-height:1.25}
+.on{box-shadow:inset 0 0 0 3px var(--or)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px 24px;align-items:center;flex-wrap:wrap;padding-block:10px}
+.bar strong{font-size:30px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1}.bar .go{margin-left:auto}
+.play{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+.wrap{overflow-x:auto;background:var(--sheet);border-radius:8px}
+.grid{font-size:14.5px;min-width:660px}.grid td,.grid th{border-bottom:1px solid var(--line);height:31px;padding:0}
+.grid th{font-weight:400;color:var(--mut);text-align:right;padding-inline:10px}
+.grid .l{position:sticky;left:0;background:var(--sheet);text-align:left;color:var(--ink);padding-inline:12px;min-width:200px;z-index:1}
+.grid .l small{display:inline-block;width:26px;color:var(--mut);font-size:13px}
+.grid .h td,.grid .h th{border-bottom-color:var(--ink);height:40px;vertical-align:bottom;padding-bottom:4px}.grid .h .l{font-weight:600}
+.grid button{height:30px;font-size:14.5px}.grid .in{color:var(--in)}.grid .f{background:var(--tint);color:var(--ort);font-weight:600}
+.side{position:sticky;top:68px}.fx{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;background:var(--bg);padding:10px 12px;border-radius:6px;overflow-wrap:anywhere;margin-top:12px}
+.side .pick{grid-template-columns:1fr}.side .pick button[aria-pressed=true]{background:var(--or);color:#111;border-color:var(--or)}
+.big{display:flex;flex-wrap:wrap;gap:20px 56px;margin:28px 0}.big b{display:block;font-weight:500;font-size:clamp(36px,6vw,60px);line-height:1;letter-spacing:-.03em}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:12px}
+.res div{border-top:1px solid var(--line);padding:14px 0}.res p{margin-top:4px}.tag{font-weight:600}.no{color:var(--ort)}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+textarea{min-height:92px;resize:vertical}.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.cand{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) auto;gap:6px 28px;align-items:start}
+.cand p{margin-top:2px}.meter{height:12px;background:var(--bg);border-radius:2px;margin:8px 0 6px}.meter i{display:block;height:100%;background:var(--or);border-radius:2px}
+details{grid-column:1/-1}summary{cursor:pointer;padding:8px 0;width:fit-content}ul{margin:0;padding-left:20px}li{margin-top:6px;max-width:75ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}section+section{margin-top:44px}
+.pre{white-space:pre-wrap;margin-top:12px}
+@media(max-width:860px){.hero,.play,.two,.res,.cand{grid-template-columns:minmax(0,1fr)}.side{position:sticky;bottom:0;top:auto;z-index:6;border:1px solid var(--line);max-height:52vh;overflow:auto;padding:14px}.side .pick{grid-template-columns:1fr 1fr;margin-top:10px}.side .pick button{font-size:14px;padding:6px 10px}.grid .l{min-width:150px;max-width:150px;line-height:1.2}}
+</style></head><body>
+<nav><b>Broken Model</b><div><a href="#play" id="n1">Take the test</a><a href="#team" id="n2">For the sourcing team</a></div></nav>
+<main>
+<div id="intro" class="hero"><div><h1>This buyout model has seven mistakes. Find them in six minutes.</h1>
+<p>If you’ve built deal models for a living, you’ve done this at 2am. Click any number to see its formula, then flag the ones that are wrong and say why. Each test hides a different mix of mistakes.</p>
+<form id="start"><label>Your name<input id="name" required maxlength="60" autocomplete="name"></label>
+<label>Years working in finance<select id="years"><option>None yet</option><option>1 to 2</option><option selected>3 to 5</option><option>6 to 10</option><option>More than 10</option></select></label>
+<label>Main field<select id="field"><option>Investment banking or M&amp;A</option><option>Private equity</option><option>Transaction services</option><option>Corporate finance or FP&amp;A</option><option>Equity research</option><option>Accounting or audit</option><option>Other</option></select></label>
+<label class="c"><input type="checkbox" id="untimed">Take it without the six-minute limit</label>
+<button class="go">Start the test</button></form><p class="m">Nothing is sent anywhere. You get a result code at the end and choose who sees it.</p></div>
+<div class="card"><h3>Try one first</h3><p>A shop sells £100 of goods that cost £60. One cell is wrong. Click it.</p>
+<table class="warm" style="margin-top:16px"><tr><td>Sales<td><button data-w="0">100.0</button><tr><td>Costs<td><button data-w="1">(60.0)</button><tr><td>Profit<td><button data-w="2">160.0</button></table>
+<div class="fx" id="wfx">Click a number to see its formula</div><p id="wsay" aria-live="polite">Costs are shown in brackets because they are negative.</p></div></div>
+
+<div id="game" hidden><div class="bar"><strong id="clock" role="timer">6:00</strong><span id="count"></span><button class="go" id="finish">Finish</button></div>
+<div class="play"><div class="wrap"><table class="grid" id="grid"></table></div><aside class="card side" id="side" aria-live="polite"></aside></div></div>
+
+<div id="done" hidden></div>
+
+<div id="team" hidden><section><h1>Find out who can really do the work</h1>
+<p>CVs all say “strong modelling skills”. Send this test before booking a call, then paste the codes people send back. You get a ranked list, and questions to ask each person about what they missed.</p>
+<div class="two"><div class="card"><h3>Add results</h3><p class="m">Paste one code or a whole batch of messages.</p><textarea id="codes" class="code" aria-label="Result codes" style="margin-top:12px"></textarea><div class="act"><button class="go" id="add">Add to list</button></div><p id="addsay" class="m" aria-live="polite"></p></div>
+<div class="card"><h3>Invite people</h3><select id="kind" aria-label="Type of invite" style="margin-top:12px"><option value="dm">Direct message</option><option value="post">LinkedIn post</option><option value="ref">Ask for a referral</option></select><div class="pre" id="inv"></div><div class="act"><button id="cinv">Copy invite</button></div></div></div></section>
+<section><h2>Results</h2><p class="m" id="note"></p><div class="card" style="margin-top:16px" id="cands"></div><div class="act"><button id="csv">Copy list for Sheets</button></div></section>
+<section class="two" style="margin-top:44px"><div><h2>How scoring works</h2><p>Two points for finding a mistake and naming the right reason. One point for finding it but giving the wrong reason. Minus one for flagging a cell that is correct, so guessing doesn’t pay. The most anyone can score is 14.</p></div>
+<div><h2>What it can’t tell you</h2><p>There is no pass mark yet. Try it on a few strong dealmakers you already know, then decide what good looks like. Someone could get help from AI or read the answers in the code, so use the call questions to confirm the result. It tests buyout modelling, so don’t use it to rule out people from other fields.</p></div></section></div>
+</main>
+<script src="model.js"></script>
+<script>
+{
+const M=Model,$=i=>document.getElementById(i),LIMIT=360,COLS=['B',...M.YEARS];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const fmt=(v,k)=>k==='p'?(v*100).toFixed(1)+'%':k==='x'?v.toFixed(2)+'x':v<-.049?'('+Math.abs(v).toFixed(1)+')':Math.abs(v).toFixed(1);
+const time=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const flash=(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=t;setTimeout(()=>b.textContent=o,1600)};
+const copy=async(b,t)=>{try{await navigator.clipboard.writeText(t);flash(b,'Copied')}catch(e){flash(b,'Copy was blocked. Select the text instead')}};
+const label=c=>M.ROWS.find(r=>r[0]==c.slice(1))[1]+(c[0]==='B'?(c.slice(1)>12&&c.slice(1)<30?', deal date':''):', year '+M.YEARS.indexOf(c[0]).toString().replace(/\d/,d=>+d+1));
+let g=get('bm-game',null),sel=null,sheet,vals;const inputs=M.correct();
+const W=[['100','Typed in. That’s an input, so it’s fine.'],['-60','Typed in. That’s an input, so it’s fine.'],['=B1-B2','That’s the one. Costs are already negative, so subtracting them adds them back. The reason would be “Wrong sign”, and the profit should be 40.']];
+document.querySelector('.warm').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.warm button').forEach(x=>x.classList.toggle('on',x===b));$('wfx').textContent=W[b.dataset.w][0];$('wsay').textContent=W[b.dataset.w][1]};
+
+const isInput=c=>typeof inputs[c]!=='string';
+function view(){
+ const team=location.hash==='#team';$('n1').toggleAttribute('aria-current',!team);$('n2').toggleAttribute('aria-current',team);
+ $('team').hidden=!team;$('intro').hidden=team||!!g;$('game').hidden=team||!g||g.over;$('done').hidden=team||!g?.over;
+ if(team)drawTeam();else if(g?.over)drawDone();else if(g)drawGame()}
+function load(){sheet=M.plant(g.ids);vals=M.evaluate(sheet)}
+$('start').onsubmit=e=>{e.preventDefault();const d=new Date();g={name:$('name').value.trim(),years:$('years').value,field:$('field').value,timed:!$('untimed').checked,ids:M.pick(),flags:{},t0:Date.now(),day:[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')};sel=null;put('bm-game',g);view();scrollTo(0,0)};
+function drawGame(){load();
+ $('grid').innerHTML=M.ROWS.map(([r,t,k])=>k?`<tr><th class="l" scope="row"><small>${r}</small>${esc(t)}</th>${COLS.map(c=>{const id=c+r;return id in sheet?`<td><button data-c="${id}" class="${isInput(id)?'in':''}" aria-label="${id}, ${esc(label(id))}, ${fmt(vals[id],k)}">${fmt(vals[id],k)}</button></td>`:'<td></td>'}).join('')}</tr>`:`<tr class="h"><th class="l"><small>${r}</small>${t}</th>${COLS.map((c,i)=>`<th>${r===12||r===23?(i?'Year '+i:'Deal'):''}</th>`).join('')}</tr>`).join('');mark();tick()}
+function mark(){const n=Object.keys(g.flags).length;$('count').textContent=n+' of 7 flagged';
+ document.querySelectorAll('#grid button').forEach(b=>{b.classList.toggle('f',b.dataset.c in g.flags);b.classList.toggle('on',b.dataset.c===sel)});
+ $('side').innerHTML=sel?`<h3>${sel}. ${esc(label(sel))}</h3><div class="fx">${esc(sheet[sel])}</div>${isInput(sel)?'<p class="m">Blue numbers are inputs. They are all correct.</p>':n>=7&&!(sel in g.flags)?'<p>You’ve used all seven flags. Remove one to flag this cell.</p>':`<div class="pick">${Object.entries(M.REASONS).map(([k,t])=>`<button data-r="${k}" aria-pressed="${g.flags[sel]===k}">${t}</button>`).join('')}</div>${sel in g.flags?'<div class="act"><button data-r="">Remove flag</button></div>':''}`}`:'<h3>Click any number</h3><p>Its formula appears here. If the formula is wrong, choose why.</p><p class="m">Flag the cell where the mistake was made, not the ones it feeds into. Blue numbers are inputs and are correct. Costs are negative and shown in brackets.</p>'}
+$('grid').onclick=e=>{const b=e.target.closest('button');if(b){sel=b.dataset.c;mark()}};
+$('grid').onkeydown=e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key],c=e.target.dataset.c;if(!d||!c)return;e.preventDefault();let x=COLS.indexOf(c[0]),y=+c.slice(1);for(;;){x+=d[0];y+=d[1];if(x<0||x>5||y<1||y>35)return;const b=document.querySelector(`[data-c=${COLS[x]}${y}]`);if(b){b.focus();sel=b.dataset.c;mark();return}}};
+$('side').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;if(b.dataset.r)g.flags[sel]=b.dataset.r;else delete g.flags[sel];put('bm-game',g);mark()};
+const used=()=>(Date.now()-g.t0)/1000;
+function tick(){if(!g||g.over)return;const s=used();$('clock').textContent=time(g.timed?Math.max(0,Math.ceil(LIMIT-s)):s);if(g.timed&&s>=LIMIT)end()}
+setInterval(tick,500);
+function end(){g.secs=Math.round(g.timed?Math.min(LIMIT,used()):used());g.over=true;put('bm-game',g);view();scrollTo(0,0)}
+$('finish').onclick=end;
+function drawDone(){load();const s=M.score(g.ids,g.flags),good=M.evaluate(M.correct()),code=M.encode(g),hit=s.found.length+s.half.length;
+ const item=i=>{const m=M.MISTAKES[i],st=s.found.includes(i)?'Found':s.half.includes(i)?'Found, but the reason was: '+M.REASONS[m.why].toLowerCase():'Missed';return `<div><span class="tag ${st==='Missed'?'no':''}">${st}</span><h3 style="margin-top:4px">${m.cell}. ${esc(m.t)}</h3><p>${esc(m.x)}</p></div>`};
+ $('done').innerHTML=`<h1>${esc(g.name)}, you found ${hit} of 7</h1><div class="big"><div><b>${s.points}/14</b>points</div><div><b>${time(g.secs)}</b>${g.timed?'of 6:00 used':'no time limit'}</div><div><b>${fmt(vals.B35,'p')}</b>return in the broken model</div><div><b>${fmt(good.B35,'p')}</b>return once it’s fixed</div></div>
+ <div class="card"><h3>Your result code</h3><p>Send this to the person who invited you. It holds your name, experience, field, answers and time. Nobody can see it until you send it.</p><textarea class="code" readonly aria-label="Result code" style="margin-top:12px">${code}</textarea><div class="act"><button class="go" id="cc">Copy code</button><button id="again">Try a different version</button></div></div>
+ <section style="margin-top:40px"><h2>The seven mistakes</h2><div class="res">${g.ids.map(item).join('')}</div></section>${s.wrong.length?`<section><h2>Flagged, but correct</h2><div class="res">${s.wrong.map(c=>`<div><h3>${c}. ${esc(label(c))}</h3><p>${esc(M.FINE[c.slice(1)]||'This formula is right. If the number looked odd, a mistake elsewhere was feeding into it.')}</p></div>`).join('')}</div></section>`:''}`;
+ $('cc').onclick=e=>copy(e.currentTarget,code);$('again').onclick=()=>{$('name').value=g.name;$('years').value=g.years;$('field').value=g.field;g=null;put('bm-game',null);view();scrollTo(0,0)}}
+
+const full=(ids,n,extra={})=>({...Object.fromEntries(ids.slice(0,n).map(i=>[M.MISTAKES[i].cell,M.MISTAKES[i].why])),...extra});
+const X=[0,1,2,4,5,7,9],SAMPLE=[{name:'Example A',years:'6 to 10',field:'Private equity',ids:X,flags:full(X,6),secs:281,timed:true,day:''},{name:'Example B',years:'3 to 5',field:'Investment banking or M&A',ids:X,flags:full(X,3,{C19:'line',C28:'sign'}),secs:360,timed:true,day:''}];
+const rows=()=>{const own=get('bm-team',[]).flatMap(c=>{try{return [{code:c,...M.decode(c)}]}catch(e){return []}});return (own.length?own:SAMPLE).map(r=>({...r,s:M.score(r.ids,r.flags)})).sort((a,b)=>b.s.points-a.s.points||a.secs-b.secs)};
+function drawTeam(){const r=rows(),ex=!r[0].code;
+ $('note').textContent=ex?'These two are made-up examples. They disappear when you add a real result.':r.length+(r.length===1?' person':' people')+', best score first and faster times first on a tie. Saved only in this browser.';
+ $('cands').innerHTML=r.map((p,i)=>{const miss=[...p.s.missed,...p.s.half];return `<div class="cand" ${i?'':'style="border:0;padding-top:0"'}><div><h3>${esc(p.name)}</h3><p class="m">${esc(p.field)}<br>Years in finance: ${esc(p.years.toLowerCase())}</p></div><div><b>${p.s.points} of 14 points</b> in ${time(p.secs)}${p.timed?'':', no time limit'}<div class="meter"><i style="width:${p.s.points/14*100}%"></i></div><p class="m">Found ${p.s.found.length+p.s.half.length} of 7. Flagged ${p.s.wrong.length} correct ${p.s.wrong.length===1?'cell':'cells'}.</p></div>${p.code?`<button data-x="${i}" aria-label="Remove ${esc(p.name)}">Remove</button>`:'<span></span>'}<details ${i?'':'open'}><summary>What to ask on the call</summary><ul>${(miss.length?miss:p.s.found.slice(0,3)).slice(0,4).map(k=>`<li>${esc(M.MISTAKES[k].ask)} <span class="m">(${miss.length?(p.s.missed.includes(k)?'missed':'gave the wrong reason'):'found'}: ${esc(M.MISTAKES[k].t.toLowerCase().replace('ebitda','EBITDA'))})</span></li>`).join('')}</ul></details></div>`}).join('');
+ $('csv').hidden=ex;invite()}
+$('cands').onclick=e=>{const b=e.target.closest('[data-x]');if(b){const c=rows()[b.dataset.x].code;put('bm-team',get('bm-team',[]).filter(x=>x!==c));drawTeam()}};
+$('add').onclick=()=>{const found=$('codes').value.match(/BM1\.[\w-]+/g)||[],have=get('bm-team',[]);let ok=0,dup=0,bad=0;found.forEach(c=>{try{M.decode(c);if(have.includes(c))dup++;else{have.push(c);ok++}}catch(e){bad++}});put('bm-team',have);
+ $('addsay').textContent=found.length?[ok&&ok+' added',dup&&dup+' already on the list',bad&&bad+' damaged, ask for '+(bad===1?'it':'them')+' again'].filter(Boolean).join(', ')+'.':'No result code found. Codes start with BM1.';if(ok)$('codes').value='';drawTeam()};
+$('csv').onclick=e=>copy(e.currentTarget,[['Name','Field','Years','Points','Found','Wrong flags','Time','Timed','Date'],...rows().map(p=>[p.name,p.field,p.years,p.s.points,p.s.found.length+p.s.half.length,p.s.wrong.length,time(p.secs),p.timed?'Yes':'No',p.day].map(v=>String(v).replace(/[\t\r\n]/g,' ').replace(/^[=+@-]/,"'$&")))].map(r=>r.join('\t')).join('\n'));
+const link=/github\.io$/.test(location.hostname)?location.origin+location.pathname:'[link to this page]';
+const INV={dm:`Hi [name],\n\nWe’re looking for people who really know deal models, to help test how well AI handles finance work. It’s remote and paid by the task.\n\nInstead of a form, here’s a six-minute test. A small buyout model has seven mistakes hidden in it: ${link}\n\nIf you enjoy it, send me the code you get at the end and we can set up a call.`,post:`There are seven mistakes in this buyout model. You have six minutes.\n\n${link}\n\nPost your score below. If you work in deals and want paid, remote work testing AI on finance tasks, send me your result code.`,ref:`Hi [name],\n\nWho’s the best modeller you’ve worked with? I’m looking for people like that for paid, remote work testing AI on finance tasks.\n\nCould you pass this on to them? It’s a six-minute hunt for seven mistakes in a buyout model: ${link}`};
+function invite(){$('inv').textContent=INV[$('kind').value]}$('kind').onchange=invite;$('cinv').onclick=e=>copy(e.currentTarget,INV[$('kind').value]);
+addEventListener('hashchange',()=>{view();scrollTo(0,0)});view();
+}
+</script></body></html>
